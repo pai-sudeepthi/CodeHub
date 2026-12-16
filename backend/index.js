@@ -18,11 +18,35 @@ yargs(hideBin(process.argv))
         type: "string",
       });
     },
-    addRepo,
+    (argv) => {
+      addRepo(argv.file);
+    },
   )
-  .command("commit", "Commit changes to the repository", {}, commitRepo)
+  .command(
+    "commit <message>",
+    "Commit changes to the repository",
+    (yargs) => {
+      yargs.positional("message", {
+        describe: "Commit message",
+        type: "string",
+      });
+    },
+    (argv) => {
+      commitRepo(argv.message);
+    },
+  )
   .command("push", "Push changes to the remote repository", {}, pushRepo)
   .command("pull", "Pull changes from the remote repository", {}, pullRepo)
-  .command("revert", "Revert changes in the repository", {}, revertRepo)
+  .command(
+    "revert <commitID>",
+    "Revert changes in the repository",
+    (yargs) => {
+      yargs.positional("commitID", {
+        describe: "Commit ID to revert",
+        type: "string",
+      });
+    },
+    revertRepo,
+  )
   .demandCommand(1, "You need to specify a command")
   .help().argv;
